@@ -48,5 +48,7 @@ with DAG(
         """
     )
 
-    # O dbt roda primeiro. Depois, as duas análises rodam em paralelo
+    # O dbt roda primeiro. As duas análises são independentes entre si, mas na
+    # instalação local padrão (SQLite + SequentialExecutor) rodam uma por vez.
+    # Com um executor paralelo (ex.: LocalExecutor) poderiam rodar ao mesmo tempo.
     rodar_dbt >> [treinar_modelo, analisar_vazamento]
