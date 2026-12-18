@@ -199,12 +199,24 @@ Validação *out-of-time*: treino nos 80% de pedidos mais antigos e teste nos 20
 
 ## Limitações
 
-- **Dataset estático:** o Olist cobre 2016–2018, e o processamento é em lote, disparado manualmente.
-- **Ingestão fora da DAG:** a carga da camada Bronze foi feita uma única vez, fora do Airflow.
-- **Instantes de disponibilidade:** vêm das datas do próprio *dataset* (entrega e resposta da avaliação). Um sistema real teria ainda atrasos operacionais de registro.
-- **Mudança na taxa de atraso:** ela cai de 7,5% no treino para 3,4% no teste. A mudança afeta igualmente os dois cenários.
-- **Sem período de resguardo na partição principal:** o experimento principal não separa treino e teste por um intervalo. A purga e o resguardo foram avaliados à parte, como análise de sensibilidade.
-- **Verificações fora da DAG:** as verificações de consistência temporal (`verificacao_pos_dbt.sql`) e as análises estatísticas complementares são executadas manualmente.
+**Arquitetura e dados**
+
+- **Dataset estático e em lote:** o Olist cobre 2016–2018, o processamento é em lote e disparado manualmente, e não há armazenamento *online*.
+- **Lakehouse parcial:** as tabelas usam o formato interno do Snowflake, e não um formato aberto (como Apache Iceberg), então o padrão *Lakehouse* é seguido apenas em parte.
+- **Instantes de disponibilidade:** vêm das datas do próprio *dataset* (entrega e resposta da avaliação), sem metadados de ingestão. Um sistema real teria ainda atrasos operacionais de registro.
+- **Ingestão e verificações fora da DAG:** a carga da camada Bronze, as verificações de consistência temporal (`verificacao_pos_dbt.sql`) e as análises estatísticas complementares são executadas manualmente. As verificações confirmam a implementação da regra, e não a sua validade.
+- ***Feature Stores* dedicadas** não foram medidas.
+- **Latência:** o tempo foi medido apenas na etapa de junção e em duas escalas; a maior foi obtida por replicação da base (mais vendedores, e não históricos mais longos). O comportamento a longo prazo, com o acúmulo de dados, não foi avaliado.
+
+**Experimento**
+
+- **Poucas variáveis e uma única divisão:** são três variáveis, sem padronização nem otimização de hiperparâmetros, e uma única divisão temporal 80/20, sem estimar a variabilidade do treinamento.
+- **Nota ausente preenchida com zero** (6,05% do Cenário B): o valor fica fora da escala de 1 a 5, e o impacto dessa escolha sobre os resultados não foi medido.
+- **Mudança na taxa de atraso:** cai de 7,5% no treino para 3,4% no teste, em grande parte por episódios pontuais de pico no treino e, possivelmente, por censura à direita dos pedidos mais recentes. Isso limita a leitura do desempenho absoluto.
+- **Vazamento residual de rótulo:** a partição por data do pedido permite que pedidos de treino tenham rótulo ainda desconhecido no corte. A purga com resguardos de até 60 dias foi avaliada à parte (`purga_resguardo.py`) e alterou a ROC-AUC em no máximo 0,017.
+
+**Reprodução**
+
 - **Tabela legada do *benchmark*:** `benchmark_joins.py` lê `TCC_LAKEHOUSE.GOLD.GOLD_SELLER_FEATURES` (97.817 linhas, uma por par pedido–vendedor, de 2.970 vendedores), a versão preliminar da *Feature Store* com uma versão do estado do vendedor por pedido. Nenhum modelo dbt atual a gera: ela foi criada em 12/10/2026 por uma versão intermediária do modelo `gold_seller_features`, removido do repositório no commit `a470729` (o arquivo no histórico, de 06/09/2026, não é idêntico à versão que gerou a tabela). Os resultados do *benchmark* estão salvos em `assets/benchmark_joins_*.csv`, mas o *script* só pode ser reexecutado enquanto essa tabela existir no Snowflake. Não a apague e não crie um modelo com esse nome sem refazer o *benchmark*, pois o `dbt run` a sobrescreveria.
 
 ## Tecnologias
