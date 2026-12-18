@@ -4,7 +4,9 @@ Código-fonte do meu Trabalho de Conclusão de Curso em Engenharia de Computaç�
 
 O projeto implementa uma **Feature Store temporal** sobre um *Lakehouse* no Snowflake, com transformações no dbt e orquestração no Apache Airflow. Ele mede empiricamente o efeito do **vazamento temporal de dados** (*time-travel data leakage*) comparando dois *datasets* construídos a partir das mesmas variáveis:
 
-![O mesmo vendedor visto sem e com controle temporal](assets/data_leakage_temporal.gif)
+<p align="center">
+  <img src="assets/data_leakage_temporal.gif" alt="O mesmo vendedor visto sem e com controle temporal" width="480">
+</p>
 
 | Cenário | Construção | O que cada pedido "enxerga" |
 |---|---|---|
