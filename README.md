@@ -4,6 +4,8 @@ Código-fonte do meu Trabalho de Conclusão de Curso em Engenharia de Computaç�
 
 O projeto implementa uma **Feature Store temporal** sobre um *Lakehouse* no Snowflake, com transformações no dbt e orquestração no Apache Airflow. Ele mede empiricamente o efeito do **vazamento temporal de dados** (*time-travel data leakage*) comparando dois *datasets* construídos a partir das mesmas variáveis:
 
+![O mesmo vendedor visto sem e com controle temporal](assets/data_leakage_temporal.gif)
+
 | Cenário | Construção | O que cada pedido "enxerga" |
 |---|---|---|
 | **A, com vazamento** | `JOIN` simples com o último estado do vendedor | O histórico **completo** do vendedor, incluindo pedidos futuros e o desfecho do próprio pedido |
@@ -67,6 +69,7 @@ O histórico é derivado dos próprios eventos com funções de janela cumulativ
 ├── ablacao_pareada.py              # ablação com IC pareados e AUC univariada treino x teste
 ├── purga_resguardo.py              # purga e resguardo na partição temporal (vazamento residual de rótulo)
 ├── benchmark_joins.py              # ASOF JOIN vs subconsulta correlacionada vs non-equi join vs pandas
+├── conferencia_pandas.py           # reimplementação em pandas, sem Snowflake, para conferir os resultados
 ├── gerar_graficos_tcc.py           # gráficos de IC 95%, ablação e benchmark
 ├── verificacao_pos_dbt.sql         # checagens de integridade e de consistência temporal
 ├── assets/                         # CSVs e PNGs gerados pelos scripts
@@ -168,6 +171,7 @@ python ablacao_pareada.py        # ablação com IC pareados (fora da DAG)
 python purga_resguardo.py        # purga e resguardo da partição temporal (fora da DAG)
 python benchmark_joins.py        # opcional: escalas 1x e 10x, ~5 min em X-Small; requer a tabela legada GOLD_SELLER_FEATURES (ver Limitações)
 python gerar_graficos_tcc.py
+python conferencia_pandas.py     # conferência independente, sem Snowflake: só precisa dos CSVs do Olist (fora da DAG)
 ```
 
 ### 6. Verificação

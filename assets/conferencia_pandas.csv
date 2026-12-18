@@ -1,0 +1,44 @@
+verificacao,esperado,obtido,diferenca,ok
+pares pedido-vendedor (Bronze->base de eventos),100010.0,100010.0,0.0,True
+sem data de entrega (excluídos),2193.0,2193.0,0.0,True
+registros nos datasets (A e B),97817.0,97817.0,0.0,True
+registros no treino,78253.0,78253.0,0.0,True
+registros no teste,19564.0,19564.0,0.0,True
+taxa de atraso total (%),6.69,6.69,0.0,True
+taxa de atraso no treino (%),7.51,7.51,0.0,True
+taxa de atraso no teste (%),3.44,3.44,0.0,True
+"A e B têm as mesmas chaves, na mesma ordem (1 = sim)",1.0,1.0,0.0,True
+A e B têm o mesmo alvo (1 = sim),1.0,1.0,0.0,True
+% de linhas em que A difere de B: SELLER_ORDER_VOLUME,100.0,100.0,0.0,True
+média no Cenário A: SELLER_ORDER_VOLUME,376.3659,376.3659,0.0,True
+média no Cenário B: SELLER_ORDER_VOLUME,187.8129,187.8129,0.0,True
+% de linhas em que A difere de B: SELLER_DELAY_COUNT,81.0606,81.0606,0.0,True
+média no Cenário A: SELLER_DELAY_COUNT,25.9712,25.9712,0.0,True
+média no Cenário B: SELLER_DELAY_COUNT,9.7306,9.7306,0.0,True
+% de linhas em que A difere de B: SELLER_AVG_REVIEW_SCORE,99.2292,99.2292,0.0,True
+média no Cenário A: SELLER_AVG_REVIEW_SCORE,4.0972,4.0972,0.0,True
+média no Cenário B: SELLER_AVG_REVIEW_SCORE,3.8951,3.8951,0.0,True
+"ROC-AUC Random Forest, treino e teste em A",0.676478,0.676478,0.0,True
+"PR-AUC Random Forest, treino e teste em A",0.088446,0.088446,0.0,True
+"ROC-AUC Random Forest, treino em A, teste em B",0.490893,0.490893,0.0,True
+"PR-AUC Random Forest, treino em A, teste em B",0.033737,0.033737,0.0,True
+"ROC-AUC Reg. Logística, treino e teste em A",0.581925,0.581925,0.0,True
+"PR-AUC Reg. Logística, treino e teste em A",0.056488,0.056488,0.0,True
+"ROC-AUC Reg. Logística, treino em A, teste em B",0.487629,0.487629,0.0,True
+"PR-AUC Reg. Logística, treino em A, teste em B",0.033105,0.033105,0.0,True
+"ROC-AUC XGBoost, treino e teste em A",0.677793,0.677793,0.0,True
+"PR-AUC XGBoost, treino e teste em A",0.094656,0.094656,0.0,True
+"ROC-AUC XGBoost, treino em A, teste em B",0.494266,0.494266,0.0,True
+"PR-AUC XGBoost, treino em A, teste em B",0.033998,0.033998,0.0,True
+"ROC-AUC Random Forest, treino em B, teste em A",0.590625,0.590625,0.0,True
+"PR-AUC Random Forest, treino em B, teste em A",0.041483,0.041483,0.0,True
+"ROC-AUC Random Forest, treino e teste em B",0.510651,0.510651,0.0,True
+"PR-AUC Random Forest, treino e teste em B",0.035731,0.035731,0.0,True
+"ROC-AUC Reg. Logística, treino em B, teste em A",0.526423,0.526423,0.0,True
+"PR-AUC Reg. Logística, treino em B, teste em A",0.035122,0.035122,0.0,True
+"ROC-AUC Reg. Logística, treino e teste em B",0.493186,0.493186,0.0,True
+"PR-AUC Reg. Logística, treino e teste em B",0.033954,0.033954,0.0,True
+"ROC-AUC XGBoost, treino em B, teste em A",0.519499,0.519499,0.0,True
+"PR-AUC XGBoost, treino em B, teste em A",0.036791,0.036791,0.0,True
+"ROC-AUC XGBoost, treino e teste em B",0.512423,0.512423,0.0,True
+"PR-AUC XGBoost, treino e teste em B",0.036654,0.036654,0.0,True
